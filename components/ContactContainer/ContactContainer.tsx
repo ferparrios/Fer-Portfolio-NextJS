@@ -1,5 +1,4 @@
 import React, { useState, ChangeEvent, FormEvent } from "react";
-import { Icon } from "@iconify/react";
 import axios from "axios";
 import { useRouter } from "next/router";
 import { es } from "i18n/es";
@@ -16,7 +15,13 @@ export const ContactContainer = () => {
     email: "",
     message: "",
   });
-  const [loading, setLoading] = useState(false);
+  const copy = locale === "en-US" ? en : locale === "fr-CA" ? fr : es;
+  const [status, setStatus] = useState<
+    | "idle" | "formSending" | "formWaiting" | "formSuccess"
+    | "formError" | "formUnknown" | "formTimeout" | "formNetwork"
+  >("idle");
+  const loading = status === "formSending" || status === "formWaiting";
+  const showFallback = !loading && status !== "idle" && status !== "formSuccess";
 
   const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setName(e.target.value);
@@ -33,100 +38,66 @@ export const ContactContainer = () => {
     setErrors((prevErrors) => ({ ...prevErrors, message: "" }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (loading) return;
+    setStatus("idle");
 
     if (!name.trim()) {
-      setErrors((prevErrors) => ({ ...prevErrors, name: "Nombre requerido" }));
+      setErrors((prevErrors) => ({ ...prevErrors, name: copy.formNameRequired }));
       return;
     }
 
     if (!email.trim()) {
-      setErrors((prevErrors) => ({ ...prevErrors, email: "Correo requerido" }));
+      setErrors((prevErrors) => ({ ...prevErrors, email: copy.formEmailRequired }));
       return;
     }
 
     if (!message.trim()) {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        message: "Mensaje requerido",
+        message: copy.formMessageRequired,
       }));
       return;
     }
-    setLoading(true);
+    setStatus("formSending");
+    const waiting = window.setTimeout(() => setStatus("formWaiting"), 10000);
+    try {
+      const { data } = await axios.post(
+        "https://formsubmit.co/ajax/fprios112@gmail.com",
+        { name: name.trim(), email: email.trim(), message: message.trim() },
+        { timeout: 60000, headers: { Accept: "application/json" } }
+      );
 
-    axios.defaults.headers.post["Content-Type"] = "application/json";
-    axios
-      .post("https://formsubmit.co/ajax/fprios112@gmail.com", {
-        name: name,
-        email: email,
-        message: message,
-      })
-      .then((response) => {
-        if (response.status == 200) {
-          setLoading(false);
-          setName("");
-          setEmail("");
-          setMessage("");
-        }
-        console.log(response);
-      })
-      .catch((error) => console.log(error));
-  };
-
-  const placeHolderName = () => {
-    if (locale === "es-PE") {
-      return es.formName;
-    } else if (locale === "en-US") {
-      return en.formName;
-    } else {
-      return fr.formName;
-    }
-  };
-
-  const placeHolderEmail = () => {
-    if (locale === "es-PE") {
-      return es.formEmail;
-    } else if (locale === "en-US") {
-      return en.formEmail;
-    } else {
-      return fr.formEmail;
-    }
-  };
-
-  const placeHolderTextArea = () => {
-    if (locale === "es-PE") {
-      return es.formTextArea;
-    } else if (locale === "en-US") {
-      return en.formTextArea;
-    } else {
-      return fr.formTextArea;
-    }
-  };
-
-  const enviarText = () => {
-    if (locale === "es-PE") {
-      return es.formButton;
-    } else if (locale === "en-US") {
-      return en.formButton;
-    } else {
-      return fr.formButton;
-    }
-  };
-
-  const enviandoText = () => {
-    if (locale === "es-PE") {
-      return es.formSending;
-    } else if (locale === "en-US") {
-      return en.formSending;
-    } else {
-      return fr.formSending;
+      if (data?.success === true || data?.success === "true") {
+        setName("");
+        setEmail("");
+        setMessage("");
+        setStatus("formSuccess");
+      } else if (data?.success === false || data?.success === "false") {
+        setStatus("formError");
+      } else {
+        setStatus("formUnknown");
+      }
+    } catch (error) {
+      if (!axios.isAxiosError(error)) {
+        setStatus("formUnknown");
+      } else if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT" ||
+                 error.response?.status === 408 || error.response?.status === 504) {
+        setStatus("formTimeout");
+      } else if (!error.response) {
+        setStatus("formNetwork");
+      } else {
+        setStatus(error.response.status < 500 ? "formError" : "formUnknown");
+      }
+    } finally {
+      window.clearTimeout(waiting);
     }
   };
 
   return (
     <section className="md:my-20" id="contact">
-      <div className="px-10 w-10/12 my-4 mx-auto border-2 rounded-3xl shadow max-w-6xl py-8 hover:bg-gray-200">
+      <div className="px-10 w-10/12 my-4 mx-auto border-2 rounded-3xl shadow-sm max-w-6xl py-8 hover:bg-gray-200">
         <div className="md:flex items-start justify-center">
           <div className="md:w-6/12 md:p-6 pb-6">
             <p className="md:text-3xl text-xl">
@@ -137,16 +108,22 @@ export const ContactContainer = () => {
               ]}
             </p>
           </div>
-          <form onSubmit={handleSubmit} method="POST" className="md:w-6/12">
+          <form
+            onSubmit={handleSubmit}
+            onChange={() => { if (!loading) setStatus("idle"); }}
+            method="POST"
+            className="md:w-6/12"
+          >
             <div className="mb-4">
               <input
                 type="text"
                 id="name"
                 name="name"
-                placeholder={placeHolderName()}
+                disabled={loading}
+                placeholder={copy.formName}
                 className={`w-full px-3 py-2 border ${
                   errors.name ? "border-red-500" : "border-gray-300"
-                } rounded-md focus:outline-none focus:border-blue-500`}
+                } rounded-md focus:outline-hidden focus:border-blue-500`}
                 value={name}
                 onChange={handleNameChange}
               />
@@ -159,10 +136,11 @@ export const ContactContainer = () => {
                 type="email"
                 id="email"
                 name="email"
-                placeholder={placeHolderEmail()}
+                disabled={loading}
+                placeholder={copy.formEmail}
                 className={`w-full px-3 py-2 border ${
                   errors.email ? "border-red-500" : "border-gray-300"
-                } rounded-md focus:outline-none focus:border-blue-500`}
+                } rounded-md focus:outline-hidden focus:border-blue-500`}
                 value={email}
                 onChange={handleEmailChange}
               />
@@ -175,10 +153,11 @@ export const ContactContainer = () => {
                 id="message"
                 name="message"
                 rows={4}
-                placeholder={placeHolderTextArea()}
+                disabled={loading}
+                placeholder={copy.formTextArea}
                 className={`w-full px-3 py-2 border ${
                   errors.message ? "border-red-500" : "border-gray-300"
-                } rounded-md focus:outline-none focus:border-blue-500`}
+                } rounded-md focus:outline-hidden focus:border-blue-500`}
                 value={message}
                 onChange={handleMessageChange}
               ></textarea>
@@ -188,12 +167,30 @@ export const ContactContainer = () => {
             </div>
             <button
               type="submit"
-              className="w-full bg-transparent hover:bg-black text-black font-semibold hover:text-white py-2 px-4 border border-black hover:border-transparent rounded transition duration-500 ease-in-out"
+              disabled={loading}
+              className="disabled:cursor-wait disabled:opacity-60 w-full bg-transparent hover:bg-black text-black font-semibold hover:text-white py-2 px-4 border border-black hover:border-transparent rounded-sm transition duration-500 ease-in-out"
             >
-              {loading ? enviandoText() : enviarText()}
+              {loading ? copy.formSending : copy.formButton}
             </button>
-            <input type="hidden" name="_next" value={"https://www.ferparedesrios.dev"} />
-            <input type="hidden" name="_captcha" value="false" />
+            <p
+              role="status"
+              aria-live="polite"
+              className={`mt-3 text-sm font-medium ${
+                status === "formSuccess" ? "text-green-800" :
+                status === "formError" ? "text-red-800" :
+                loading ? "text-gray-700" : "text-amber-800"
+              }`}
+            >
+              {status !== "idle" && status !== "formSending" && copy[status]}
+            </p>
+            {showFallback && (
+              <a
+                className="mt-2 inline-block text-sm underline"
+                href={`mailto:fprios112@gmail.com?body=${encodeURIComponent(message)}`}
+              >
+                {copy.formDirect}
+              </a>
+            )}
           </form>
         </div>
       </div>

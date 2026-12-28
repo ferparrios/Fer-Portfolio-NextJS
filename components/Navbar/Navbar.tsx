@@ -1,3 +1,5 @@
+import Image from "next/image";
+import ferAvatar from "../../public/images/fer-avatar.jpg";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -40,10 +42,10 @@ export const Navbar = () => {
   ];
   return (
     <nav className="fixed top-0 w-full bg-white ">
-      <div className="flex items-center justify-between px-2 py-2 max-w-screen-2xl">
+      <div className="flex items-center justify-between px-2 py-2 max-w-[96rem]">
         <div className="flex items-center space-x-4">
           <Link href="/" className="navbar-item">
-            <img src="images/fer-avatar.jpg" width="70px" height="100%" />
+            <Image src={ferAvatar} width={70} className="h-auto" alt="Fernando Paredes Rios" />
           </Link>
           <Link
             href={"/"}
@@ -70,7 +72,7 @@ export const Navbar = () => {
         </div>
         <div className="hidden relative lg:block">
           <button
-            className="bg-transparent hover:bg-black text-black font-semibold hover:text-white py-2 px-4 border border-black hover:border-transparent rounded transition duration-500 ease-in-out"
+            className="bg-transparent hover:bg-black text-black font-semibold hover:text-white py-2 px-4 border border-black hover:border-transparent rounded-sm transition duration-500 ease-in-out"
             onClick={() => setLanguageMenu(!languageMenu)}
           >
             <a className="navbar-link">

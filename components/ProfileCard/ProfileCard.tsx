@@ -1,3 +1,5 @@
+import Image from "next/image";
+import ferAvatarPng from "../../public/images/fer-avatar-png.png";
 import React from "react";
 import { useRouter } from "next/router";
 import { en } from "../../i18n/en";
@@ -24,7 +26,7 @@ export const ProfileCard = () => {
           ]}
         </p>
         <button
-          className="bg-white hover:bg-black hover:text-white text-black font-semibold py-4 px-6 border border-gray-400 rounded shadow text-xl transition duration-500 ease-in-out"
+          className="bg-white hover:bg-black hover:text-white text-black font-semibold py-4 px-6 border border-gray-400 rounded-sm shadow-sm text-xl transition duration-500 ease-in-out"
           onClick={() => {
             const contactSection = document.getElementById("contact");
             if (contactSection) {
@@ -44,7 +46,7 @@ export const ProfileCard = () => {
       </div>
 
       <div className="md:w-1/3 md:flex md:justify-center md:items-center">
-        <img className="" src="images/fer-avatar-png.png" alt="img-avatar" />
+        <Image className="h-auto" src={ferAvatarPng} alt="Fernando Paredes Rios" sizes="(min-width: 768px) 33vw, 100vw" />
       </div>
     </section>
   );

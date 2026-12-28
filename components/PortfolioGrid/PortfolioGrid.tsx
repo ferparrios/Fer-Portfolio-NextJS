@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import React from "react";
 import { Icon } from "@iconify/react";
 import { useRouter } from "next/router";
@@ -6,7 +7,7 @@ import { es } from "i18n/es";
 import { fr } from "i18n/fr";
 
 export interface PortfolioGridProps {
-  image: string;
+  image: StaticImageData;
   title: string;
   description?: string | any;
   link?: string;
@@ -71,9 +72,9 @@ export const PortfolioGrid = ({
     }
   };
   return (
-    <div className="px-10 w-10/12 my-4 mx-auto border-2 rounded-3xl shadow max-w-3xl py-8 hover:bg-gray-200">
+    <div className="px-10 w-10/12 my-4 mx-auto border-2 rounded-3xl shadow-sm max-w-3xl py-8 hover:bg-gray-200">
       <div className="flex space-x-4 items-center md:justify-center md:px-2">
-        <img src={image} className="w-1/3 md:w-1/4 rounded-lg" alt={title} />
+        <Image src={image} sizes="(min-width: 768px) 192px, 33vw" className="h-auto w-1/3 md:w-1/4 rounded-lg" alt={title} />
         <h1 className="font-semibold">{title}</h1>
       </div>
       <p className="py-4 md:px-2 md:h-auto">{description}</p>

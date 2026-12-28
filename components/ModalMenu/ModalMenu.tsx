@@ -61,7 +61,7 @@ export const ModalMenu = ({ setShowMenu }: Props) => {
 
   return (
     <div className="relative z-10 p-8">
-      <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+      <div className="fixed inset-0 bg-gray-500/75 transition-opacity"></div>
 
       <div className="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
         <div className="bg-white sm:p-6 sm:pb-4">

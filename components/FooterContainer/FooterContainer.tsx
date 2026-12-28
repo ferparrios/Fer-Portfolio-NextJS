@@ -74,7 +74,7 @@ export const FooterContainer = () => {
           as={"/"}
           className="text-white pb-2 relative after:bg-white after:absolute after:h-1 after:w-0 after:bottom-0 after:left-0 hover:after:w-full after:transition-all after:duration-300 cursor-pointer "
         >
-          &copy; Fernando Paredes Rios - 2024
+          &copy; Fernando Paredes Rios - {new Date().getFullYear()}
         </Link>
       </div>
     </section>

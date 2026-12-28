@@ -17,7 +17,7 @@ export const About = () => {
             <h2 className="subtitle is-size-5-desktop has-text-weight-bold">
               {[
                 locale === "es-PE" && es.profileDescription,
-                locale === "en-US" && en.about,
+                locale === "en-US" && en.profileDescription,
                 locale === "fr-CA" && fr.profileDescription,
               ]}
             </h2>

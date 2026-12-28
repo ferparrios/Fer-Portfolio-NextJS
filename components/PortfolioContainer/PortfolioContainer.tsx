@@ -1,5 +1,17 @@
-import React, { useState } from "react";
-import { useMediaQuery } from "react-responsive";
+import findadevjobIcon from "../../public/images/findadevjob-icon.png";
+import adriaLogo from "../../public/images/adria-logo.png";
+import ciosMobileAppLogo from "../../public/images/cios-mobile-app-logo.png";
+import backcountryLogo from "../../public/images/backcountry-logo.png";
+import bancoDeChileLogo from "../../public/images/banco-de-chile-logo.png";
+import viziIcon from "../../public/images/vizi_icon.png";
+import audioguiaCastilloLogo from "../../public/images/audioguia-castillo-logo.png";
+import frontdoorLogo from "../../public/images/frontdoor-logo.png";
+import worthyMobileAppIcon from "../../public/images/worthy-mobile-app-icon.png";
+import hiveWealthIcon from "../../public/images/hive-wealth-icon.png";
+import educaredLogo from "../../public/images/educared-logo.png";
+import valosLogo from "../../public/images/valos_logo.png";
+import titleVillaplanet from "../../public/images/title_villaplanet.png";
+import { useProjectPagination } from "../../hooks/useProjectPagination";
 import { PortfolioGrid } from "@components/index";
 import { useRouter } from "next/router";
 import { en } from "i18n/en";
@@ -11,7 +23,7 @@ export const PortfolioContainer = () => {
   const { locale } = useRouter();
   const portfolioData = [
     {
-      image: "images/findadevjob-icon.png",
+      image: findadevjobIcon,
       title: "FindadevJob",
       githubLink: "",
       productionLink: "https://findadevjob.com/",
@@ -29,7 +41,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/adria-logo.png",
+      image: adriaLogo,
       title: "AdriaLabs",
       githubLink: "https://github.com/adrialabs-dev/adrialabs-home",
       productionLink: "https://www.adrialabs.dev/",
@@ -48,7 +60,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/cios-mobile-app-logo.png",
+      image: ciosMobileAppLogo,
       title: "Fincite | Cios",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink: "",
@@ -69,7 +81,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/backcountry-logo.png",
+      image: backcountryLogo,
       title: "Backcountry",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -92,7 +104,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/banco-de-chile-logo.png",
+      image: bancoDeChileLogo,
       title: "Banco de Chile",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -113,7 +125,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/vizi_icon.png",
+      image: viziIcon,
       title: "Vizi Biker",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -133,7 +145,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/vizi_icon.png",
+      image: viziIcon,
       title: "Vizi Business",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink: "",
@@ -152,7 +164,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/audioguia-castillo-logo.png",
+      image: audioguiaCastilloLogo,
       title: "Audioguía Castillo Peñafiel",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -176,7 +188,7 @@ export const PortfolioContainer = () => {
     },
 
     {
-      image: "images/frontdoor-logo.png",
+      image: frontdoorLogo,
       title: "Frontdoor",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -198,7 +210,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/worthy-mobile-app-icon.png",
+      image: worthyMobileAppIcon,
       title: "Worthy Mentoring",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       productionLink: "https://apps.apple.com/us/app/frontdoor/id6443921342",
@@ -224,7 +236,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/hive-wealth-icon.png",
+      image: hiveWealthIcon,
       title: "Hive Wealth",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -247,7 +259,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/educared-logo.png",
+      image: educaredLogo,
       title: "Educared | Fundación Telefónica",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       productionLink: "https://educared.fundaciontelefonica.com.pe/",
@@ -265,7 +277,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: "images/valos_logo.png",
+      image: valosLogo,
       title: "Valor Agency",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       productionLink: "https://www.valor.com.pe/",
@@ -276,7 +288,7 @@ export const PortfolioContainer = () => {
       tecnologies: ["Javascript", "HTML", "CSS", "WordPress", "PHP", "AWS"],
     },
     {
-      image: "images/title_villaplanet.png",
+      image: titleVillaplanet,
       title: "Villaplanet Landing Page & Administration Platform",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       productionLink:
@@ -297,21 +309,14 @@ export const PortfolioContainer = () => {
     },
   ];
 
-  const [currentPage, setCurrentPage] = useState(0);
-  const isMobile = useMediaQuery({ maxWidth: 1024 });
-  const itemsPerPage = isMobile ? 2 : 6;
-  const pagesCount = Math.ceil(portfolioData.length / itemsPerPage);
-
-  const handleNextPage = () => {
-    setCurrentPage((prevPage) => Math.min(prevPage + 1, pagesCount - 1));
-  };
-
-  const handlePrevPage = () => {
-    setCurrentPage((prevPage) => Math.max(prevPage - 1, 0));
-  };
-
-  const startIndex = currentPage * itemsPerPage;
-  const endIndex = Math.min(startIndex + itemsPerPage, portfolioData.length);
+  const {
+    currentPage,
+    pagesCount,
+    startIndex,
+    endIndex,
+    handlePrevPage,
+    handleNextPage,
+  } = useProjectPagination(portfolioData.length);
 
   return (
     <section className="md:my-20">

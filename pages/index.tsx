@@ -11,20 +11,8 @@ import { es } from "i18n/es";
 import { fr } from "i18n/fr";
 import { useRouter } from "next/router";
 
-// import Swal from "sweetalert2";
-
 const Home: NextPage = () => {
   const { locale } = useRouter();
-  // Swal.fire({
-  //   title: "Attention!",
-  //   text: "the page is still under development, so you may find one or two errors, it will be completed soon, have a nice day :)",
-  //   icon: "info",
-  //   confirmButtonText: "Done",
-  // });
-
-  // const { locale, locales } = useRouter()
-  // console.log("Locale: ", locale)
-  // console.log("Available Locales: ", locales)
 
   return (
     <>

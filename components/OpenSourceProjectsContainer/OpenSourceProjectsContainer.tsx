@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useMediaQuery } from "react-responsive";
+import npmPackageImage from "../../public/images/npm-package-image.png";
+import { useProjectPagination } from "../../hooks/useProjectPagination";
 import { OpenSourceProjectsGrid } from "@components/index";
 import { useRouter } from "next/router";
 import { en } from "i18n/en";
@@ -10,7 +10,7 @@ export const OpenSourceProjectsContainer = () => {
   const { locale } = useRouter();
   const openSourceProjectsData = [
     {
-      image: "images/npm-package-image.png",
+      image: npmPackageImage,
       title: "Easy React Native CLI",
       githubLink: "https://github.com/adrialabs-dev/easy-react-native",
       productionLink: "https://www.npmjs.com/package/ern-cli",
@@ -21,7 +21,7 @@ export const OpenSourceProjectsContainer = () => {
       tecnologies: ["Javascript", "Node", "Git", "Npm publish"],
     },
     {
-      image: "images/npm-package-image.png",
+      image: npmPackageImage,
       title: "React Native Easy Custom Toast",
       githubLink: "https://github.com/adrialabs-dev/react-native-easy-toast",
       productionLink: "https://www.npmjs.com/package/react-native-easy-custom-toast",
@@ -32,24 +32,14 @@ export const OpenSourceProjectsContainer = () => {
       tecnologies: ["Javascript", "Node", "Git", "Npm publish", "React", "React Native"],
     },
   ];
-  const [currentPage, setCurrentPage] = useState(0);
-  const isMobile = useMediaQuery({ maxWidth: 1024 });
-  const itemsPerPage = isMobile ? 2 : 6;
-  const pagesCount = Math.ceil(openSourceProjectsData.length / itemsPerPage);
-
-  const handleNextPage = () => {
-    setCurrentPage((prevPage) => Math.min(prevPage + 1, pagesCount - 1));
-  };
-
-  const handlePrevPage = () => {
-    setCurrentPage((prevPage) => Math.max(prevPage - 1, 0));
-  };
-
-  const startIndex = currentPage * itemsPerPage;
-  const endIndex = Math.min(
-    startIndex + itemsPerPage,
-    openSourceProjectsData.length
-  );
+  const {
+    currentPage,
+    pagesCount,
+    startIndex,
+    endIndex,
+    handlePrevPage,
+    handleNextPage,
+  } = useProjectPagination(openSourceProjectsData.length);
 
   return (
     <section className="md:my-20" id="portfolio">

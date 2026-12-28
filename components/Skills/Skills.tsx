@@ -1,4 +1,9 @@
-import React from "react";
+import Image from "next/image";
+import webProgramming from "../../public/images/web-programming.png";
+import mobileDevelopment from "../../public/images/mobile-development.png";
+import api from "../../public/images/api.png";
+import { useState } from "react";
+import styles from "./Skills.module.css";
 import { es } from "i18n/es";
 import { en } from "i18n/en";
 import { fr } from "i18n/fr";
@@ -6,74 +11,88 @@ import { useRouter } from "next/router";
 
 export const Skills = () => {
   const { locale } = useRouter();
+  const [paused, setPaused] = useState(false);
+  const copy = locale === "en-US" ? en : locale === "fr-CA" ? fr : es;
   const skills = [
     {
-      title:
-        (locale === "es-PE" && es.skill1title) ||
-        (locale === "en-US" && en.skill1title) ||
-        (locale === "fr-CA" && fr.skill1title),
-      img: "images/web-programming.png",
+      title: copy.skill1title,
+      img: webProgramming,
       stack: [
         "HTML",
         "CSS",
-        "Tailwind",
-        "Javascript",
-        "Typescript",
+        "Tailwind CSS",
+        "JavaScript",
+        "TypeScript",
         "React",
         "Angular",
       ],
     },
     {
-      title:
-        (locale === "es-PE" && es.skill2title) ||
-        (locale === "en-US" && en.skill2title) ||
-        (locale === "fr-CA" && fr.skill2title),
-      img: "images/mobile-development.png",
+      title: copy.skill2title,
+      img: mobileDevelopment,
       stack: [
         "React Native",
-        "Typescript",
+        "TypeScript",
         "Flutter",
         "Dart",
         "Kotlin",
         "Android Studio",
         "Swift",
-        "X-Code",
+        "Xcode",
       ],
     },
     {
-      title:
-        (locale === "es-PE" && es.skill3title) ||
-        (locale === "en-US" && en.skill3title) ||
-        (locale === "fr-CA" && fr.skill3title),
-      img: "images/api.png",
-      stack: ["Python", "Django", "Flask", "Go", "Docker", "AWS", "MySql", "MongoDB"],
+      title: copy.skill3title,
+      img: api,
+      stack: ["Python", "Django", "Flask", "Go", "Docker", "AWS", "MySQL", "MongoDB"],
+    },
+    {
+      title: copy.skill4title,
+      img: api,
+      stack: ["RAG", "LLM's", "OpenAI", "Anthropic", "Cursor"],
     },
   ];
 
   return (
-    <section className="grid grid-cols-1 md:grid-cols-3 md:mt-10 md:mb-20">
-      {skills.map((skill, index) => (
-        <div className="px-10 w-10/12 my-10 mx-auto border-2  rounded-3xl shadow max-w-3xl" key={index}>
-          <h2 className="text-xl text-black text-center font-semibold underline pt-6">
-            {skill.title}
-          </h2>
-          <div className=" items-center justify-between">
-            <div className="py-6">
-              <img className="w-28 mx-auto" src={skill.img} alt="img-avatar" />
+    <section aria-label={copy.skillsTilte} className="my-10 md:mb-20">
+      <div className={styles.viewport}>
+        <div className={styles.track} data-paused={paused}>
+          {[0, 1].map((group) => (
+            <div className={styles.group} key={group} aria-hidden={group === 1}>
+              {skills.map(({ title, img, stack }) => (
+                <article
+                  key={title}
+                  className="rounded-3xl border-2 px-6 py-6 shadow-sm lg:px-10"
+                >
+                  <h3 className="text-center text-xl font-semibold underline">
+                    {title}
+                  </h3>
+                  <Image className="mx-auto my-6 w-28" src={img} sizes="112px" alt="" />
+                  <p className="mb-2 text-xl font-bold">Stack:</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {stack.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-md bg-black px-2 py-0.5 text-sm font-medium text-white"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
             </div>
-            <div className="mx-auto  pb-4 pt-4">
-              <p className="text-xl font-bold pb-2">Stack:</p>
-              <div className="space-y-2">
-                {skill.stack.map((i, index) => (
-                  <p className="inline-flex items-center rounded-md bg-black px-2 py-0.5 font-medium text-white mr-1 my-1 hover:scale-150 cursor-pointer md:text-sm transition duration-500 ease-in-out" key={index}>
-                    {i}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-      ))}
+        <button
+          type="button"
+          className={styles.control}
+          aria-label={paused ? copy.resumeSkills : copy.pauseSkills}
+          onClick={() => setPaused((value) => !value)}
+        >
+          <span>{paused ? copy.resumeSkills : copy.pauseSkills}</span>
+        </button>
+      </div>
     </section>
   );
 };
