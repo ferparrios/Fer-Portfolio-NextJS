@@ -26,51 +26,12 @@ export const PortfolioGrid = ({
   iosLink,
 }: PortfolioGridProps) => {
   const { locale } = useRouter();
-  const getLinkIcon = () => {
-    if (androidLink || iosLink) {
-      return (
-        <div className="flex space-x-2">
-          {androidLink !== "" && (
-            <a href={androidLink} target="_blank" rel="noreferrer">
-              <Icon
-                icon="bi:android2"
-                color="black"
-                width="40"
-                className="hover:animate-bounce"
-              />
-            </a>
-          )}
-          {iosLink !== "" && (
-            <a href={iosLink} target="_blank" rel="noreferrer">
-              <Icon
-                icon="uil:apple"
-                color="black"
-                width="40"
-                className="hover:animate-bounce"
-              />
-            </a>
-          )}
-        </div>
-      );
-    } else if (link) {
-      return (
-        <>
-          {link !== "" && (
-            <a href={link} target="_blank" rel="noreferrer">
-              <Icon
-                icon="mdi:web"
-                color="black"
-                width="40"
-                className="hover:animate-bounce"
-              />
-            </a>
-          )}
-        </>
-      );
-    } else {
-      return null;
-    }
-  };
+  const links = [
+    { href: androidLink, icon: "bi:android2", label: "Android" },
+    { href: iosLink, icon: "uil:apple", label: "iOS" },
+    { href: link, icon: "mdi:web", label: "Web" },
+  ].filter(({ href }) => href?.trim());
+
   return (
     <div className="px-10 w-10/12 my-4 mx-auto border-2 rounded-3xl shadow-sm max-w-3xl py-8 hover:bg-gray-200">
       <div className="flex space-x-4 items-center md:justify-center md:px-2">
@@ -78,15 +39,15 @@ export const PortfolioGrid = ({
         <h1 className="font-semibold">{title}</h1>
       </div>
       <p className="py-4 md:px-2 md:h-auto">{description}</p>
-      <div className="md:h-32">
+      {/* <div className="md:h-32">
         {tecs.map((tec, index) => (
           <div className="inline-flex items-center rounded-md bg-black px-2 py-0.5 font-medium text-white mr-1 my-1 hover:scale-150 cursor-pointer transition duration-500 ease-in-out" key={index}>
             <p>{tec}</p>
           </div>
         ))}
-      </div>
-      <div className="flex items-center justify-between cursor-pointer py-4 md:py-0 md:px-8">
-        {androidLink || link || iosLink ? (
+      </div> */}
+      {links.length > 0 && (
+        <div className="flex items-center justify-between gap-2 py-4 md:py-0 md:px-8">
           <h3 className="text-sm md:text-base">
             {[
               locale === "es-PE" && es.checkProject,
@@ -94,9 +55,15 @@ export const PortfolioGrid = ({
               locale === "fr-CA" && fr.checkProject,
             ]}
           </h3>
-        ) : null}
-        {getLinkIcon()}
-      </div>
+          <div className="flex flex-wrap gap-2">
+            {links.map(({ href, icon, label }) => (
+              <a key={icon} href={href} target="_blank" rel="noreferrer" aria-label={title + " · " + label}>
+                <Icon icon={icon} color="black" width="40" className="hover:animate-bounce" />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

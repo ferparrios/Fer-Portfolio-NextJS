@@ -1,16 +1,4 @@
-import findadevjobIcon from "../../public/images/findadevjob-icon.png";
-import adriaLogo from "../../public/images/adria-logo.png";
-import ciosMobileAppLogo from "../../public/images/cios-mobile-app-logo.png";
-import backcountryLogo from "../../public/images/backcountry-logo.png";
-import bancoDeChileLogo from "../../public/images/banco-de-chile-logo.png";
-import viziIcon from "../../public/images/vizi_icon.png";
-import audioguiaCastilloLogo from "../../public/images/audioguia-castillo-logo.png";
-import frontdoorLogo from "../../public/images/frontdoor-logo.png";
-import worthyMobileAppIcon from "../../public/images/worthy-mobile-app-icon.png";
-import hiveWealthIcon from "../../public/images/hive-wealth-icon.png";
-import educaredLogo from "../../public/images/educared-logo.png";
-import valosLogo from "../../public/images/valos_logo.png";
-import titleVillaplanet from "../../public/images/title_villaplanet.png";
+import * as images from "./portfolioImages";
 import { useProjectPagination } from "../../hooks/useProjectPagination";
 import { PortfolioGrid } from "@components/index";
 import { useRouter } from "next/router";
@@ -23,7 +11,29 @@ export const PortfolioContainer = () => {
   const { locale } = useRouter();
   const portfolioData = [
     {
-      image: findadevjobIcon,
+      image: images.bcpLogo,
+      title: "Banca Móvil BCP",
+      githubLink: "",
+      androidLink:
+        "https://play.google.com/store/apps/details?id=com.bcp.bank.bcp&hl=es_PE&pli=1",
+      iosLink: "https://apps.apple.com/pe/app/banca-m%C3%B3vil-bcp/id777961079",
+      description:
+        (locale === "es-PE" && es.bcpDescription) ||
+        (locale === "en-US" && en.bcpDescription) ||
+        (locale === "fr-CA" && fr.bcpDescription),
+    },
+    {
+      image: images.runWorld,
+      title: "RUN.world",
+      productionLink: "https://run.world/catalog",
+      githubLink: "",
+      description:
+        (locale === "es-PE" && es.runWorldDescription) ||
+        (locale === "en-US" && en.runWorldDescription) ||
+        (locale === "fr-CA" && fr.runWorldDescription),
+    },
+    {
+      image: images.findadevjobIcon,
       title: "FindadevJob",
       githubLink: "",
       productionLink: "https://findadevjob.com/",
@@ -41,7 +51,42 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: adriaLogo,
+      image: images.urbanoLogo,
+      title: "Urbano Express",
+      githubLink: "",
+      androidLink:
+        "https://play.google.com/store/apps/details?id=com.urbano.delivery&hl=es_AR&referrer=utm_source%3Dgoogle%26utm_medium%3Dorganic%26utm_term%3Durbano+envios+android",
+      iosLink: "https://apps.apple.com/pe/app/urbano-env%C3%ADos/id1588559505",
+      description:
+        (locale === "es-PE" && es.urbanoExpressDescription) ||
+        (locale === "en-US" && en.urbanoExpressDescription) ||
+        (locale === "fr-CA" && fr.urbanoExpressDescription),
+    },
+    {
+      image: images.netcartvLogo,
+      title: "NetCarTV",
+      githubLink: "",
+      productionLink: "https://channelstore.roku.com/es-mx/details/a7e2994508e73852204d2ae9a4231f49:4516dd6215ea167339b5dbd49eea492d/netcartv",
+      androidLink:
+        "https://play.google.com/store/apps/details?id=com.urbano.delivery&hl=es_AR&referrer=utm_source%3Dgoogle%26utm_medium%3Dorganic%26utm_term%3Durbano+envios+android",
+      description:
+        (locale === "es-PE" && es.netcarTVDescription) ||
+        (locale === "en-US" && en.netcarTVDescription) ||
+        (locale === "fr-CA" && fr.netcarTVDescription),
+    },
+    {
+      image: images.batchManagerIcon,
+      title: "Sonic Batch Manager",
+      githubLink: "",
+      androidLink:
+        "https://play.google.com/store/apps/details?id=com.urbano.delivery&hl=es_AR&referrer=utm_source%3Dgoogle%26utm_medium%3Dorganic%26utm_term%3Durbano+envios+android",
+      description:
+        (locale === "es-PE" && es.sonicBatchManagerDescription) ||
+        (locale === "en-US" && en.sonicBatchManagerDescription) ||
+        (locale === "fr-CA" && fr.sonicBatchManagerDescription),
+    },
+    {
+      image: images.adriaLogo,
       title: "AdriaLabs",
       githubLink: "https://github.com/adrialabs-dev/adrialabs-home",
       productionLink: "https://www.adrialabs.dev/",
@@ -60,9 +105,10 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: ciosMobileAppLogo,
+      image: images.ciosMobileAppLogo,
       title: "Fincite | Cios",
-      githubLink: "https://github.com/ferparrios/React-News-Search",
+      githubLink: "",
+      productionLink: "https://www.fincite.de/en/ai",
       androidLink: "",
       iosLink: "",
       description:
@@ -81,7 +127,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: backcountryLogo,
+      image: images.backcountryLogo,
       title: "Backcountry",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -104,7 +150,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: bancoDeChileLogo,
+      image: images.bancoDeChileLogo,
       title: "Banco de Chile",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -125,7 +171,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: viziIcon,
+      image: images.viziIcon,
       title: "Vizi Biker",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -145,7 +191,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: viziIcon,
+      image: images.viziIcon,
       title: "Vizi Business",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink: "",
@@ -164,7 +210,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: audioguiaCastilloLogo,
+      image: images.audioguiaCastilloLogo,
       title: "Audioguía Castillo Peñafiel",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -188,7 +234,7 @@ export const PortfolioContainer = () => {
     },
 
     {
-      image: frontdoorLogo,
+      image: images.frontdoorLogo,
       title: "Frontdoor",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -210,10 +256,9 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: worthyMobileAppIcon,
+      image: images.worthyMobileAppIcon,
       title: "Worthy Mentoring",
       githubLink: "https://github.com/ferparrios/React-News-Search",
-      productionLink: "https://apps.apple.com/us/app/frontdoor/id6443921342",
       androidLink:
         "https://play.google.com/store/apps/details?id=org.worthymentoring2.app",
       iosLink: "https://apps.apple.com/us/app/worthy-mentoring/id6444069149",
@@ -236,7 +281,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: hiveWealthIcon,
+      image: images.hiveWealthIcon,
       title: "Hive Wealth",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       androidLink:
@@ -259,7 +304,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: educaredLogo,
+      image: images.educaredLogo,
       title: "Educared | Fundación Telefónica",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       productionLink: "https://educared.fundaciontelefonica.com.pe/",
@@ -277,7 +322,7 @@ export const PortfolioContainer = () => {
       ],
     },
     {
-      image: valosLogo,
+      image: images.valosLogo,
       title: "Valor Agency",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       productionLink: "https://www.valor.com.pe/",
@@ -288,7 +333,7 @@ export const PortfolioContainer = () => {
       tecnologies: ["Javascript", "HTML", "CSS", "WordPress", "PHP", "AWS"],
     },
     {
-      image: titleVillaplanet,
+      image: images.titleVillaplanet,
       title: "Villaplanet Landing Page & Administration Platform",
       githubLink: "https://github.com/ferparrios/React-News-Search",
       productionLink:
@@ -330,7 +375,7 @@ export const PortfolioContainer = () => {
             iosLink={item.iosLink}
             key={startIndex + index}
             description={item.description}
-            tecs={item.tecnologies}
+            tecs={item.tecnologies ?? []}
           />
         ))}
       </div>

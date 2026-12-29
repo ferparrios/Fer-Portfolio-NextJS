@@ -47,15 +47,6 @@ const Home: NextPage = () => {
         </h2>
       </div>
       <OpenSourceProjectsContainer />
-      <div className="px-12 pt-12">
-        <h2 className="text-xl md:text-3xl font-bold">
-          {[
-            locale === "es-PE" && es.connectTitle,
-            locale === "en-US" && en.connectTitle,
-            locale === "fr-CA" && fr.connectTitle,
-          ]}
-        </h2>
-      </div>
       <ContactContainer />
     </>
   );
